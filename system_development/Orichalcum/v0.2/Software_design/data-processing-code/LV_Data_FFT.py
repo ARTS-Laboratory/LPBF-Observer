@@ -1,46 +1,73 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Thu Nov 21 12:33:31 2024
-
-@author: mumin
-"""
-
-import numpy as np
+import os
 import pandas as pd
-from pathlib import Path
+import numpy as np
 import matplotlib.pyplot as plt
 
-directory = "C:/GitHub/In-situ-monitoring-of-powder-bed-fusion-additive-manufacturing/system_development/Orichalcum/v0.2/Software_design/v2-cover-control/Data Folder/"
-print(Path.home())
-
+# Folder path
+folder_path = r"C:\Users\Matthew Whetham\Desktop\LabVIEW-code-for-Recording-FLIR-Blackfly-videos-main\Data"
 max_frequencies = []
 
+# Loop through each file in the directory
+for file in os.listdir(folder_path):
+    file_path = os.path.join(folder_path, file)
+    
+    try:
+        # Read the file (pandas will attempt to read most text-based files, such as CSV, TXT, etc.)
+        # We assume the first column is time and the second column is displacement
+        data = pd.read_csv(file_path, skiprows=24, header=None)  # header=None to avoid incorrect parsing
+        
+        # Check the first few rows to understand the structure of the data
+        print(f"Data preview from {file}:")
+        print(data.head())
+        
+        # Assuming the first column is time and the second column is displacement
+        time = data.values[:, 0]  # Time column
+        displacement = data.values[:, 1]  # Displacement column
+        
+        # Visualize the raw displacement signal
+        plt.figure(figsize=(10, 4))
+        plt.plot(time, displacement)
+        plt.title(f"Raw Displacement Signal from {file}")
+        plt.xlabel('Time (s)')
+        plt.ylabel('Displacement')
+        plt.grid(True)
+        plt.show()
 
-data_file = "Test  0_001.lvm"
-file_path = Path(directory, data_file)
+        # Calculate the sampling interval (assuming uniform time intervals)
+        # Sampling rate = 1 / (Time difference between consecutive samples)
+        dt = np.mean(np.diff(time))  # Mean time interval between consecutive samples
+        sampling_rate = 1 / dt
+        print(f"Sampling rate for {file}: {sampling_rate} Hz")
+        
+        # Apply FFT to the displacement signal
+        fft_result = np.fft.fft(displacement)
+        
+        # Compute the frequencies corresponding to the FFT result
+        n = len(displacement)  # Number of data points
+        freqs = np.fft.fftfreq(n, d=dt)  # Frequency axis
+        
+        # Only keep the positive half of the spectrum (real frequencies)
+        positive_freqs = freqs[:n//2]
+        positive_fft = np.abs(fft_result)[:n//2]  # Magnitudes of the FFT
+        
+        # Find the frequency with the maximum magnitude
+        max_freq = positive_freqs[np.argmax(positive_fft)]
+        max_frequencies.append(max_freq)
+        
+        # Plot the FFT (frequency spectrum)
+        plt.figure(figsize=(10, 6))
+        plt.plot(positive_freqs, np.log(positive_fft + 1e-10))  # Log scale for better visualization
+        plt.title(f"FFT of {file}")
+        plt.xlabel('Frequency (Hz)')
+        plt.ylabel('Log(Amplitude)')
+        plt.grid(True)
+        plt.show()
+        
+        # Print results for each file
+        print(f"Max frequency (vibration) from {file}: {max_freq} Hz")
+    except Exception as e:
+        print(f"Error processing {file}: {e}")
 
-data = pd.read_csv(file_path, delimiter=',', skiprows=21, comment=';', header=0)
-
-column_data = data.iloc[:,1]
-           
-fft_data = np.fft.fft(column_data)
-sample_rate = 100
-n = len(fft_data)
-freqs = np.fft.fftfreq(n, d=sample_rate)
-
-fft_magnitudes = np.abs(fft_data)
-
-positive_freqs = freqs[:n // 2]
-positive_magnitudes = fft_magnitudes[:n // 2]
-
-#max_freq = positive_freqs[np.argmax(positive_magnitudes)]
-#max_frequencies.append(max_freq)
-#print(f'Frequencies = {max_freq}')
-
-plt.figure(figsize=(10, 6))
-plt.plot(positive_freqs, positive_magnitudes)
-plt.title('FFT of Data Column')
-plt.xlabel('Frequency (Hz)')
-plt.ylabel('Magnitude')
-plt.grid(True)
-plt.show()
+# Optional: Print the list of all maximum frequencies
+print("List of maximum vibration frequencies from all files:")
+print(max_frequencies)
