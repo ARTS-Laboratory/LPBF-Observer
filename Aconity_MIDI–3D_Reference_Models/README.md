@@ -1,5 +1,13 @@
-# Model of the Aconity MIDI printer
+# Aconity MIDI – 3D Reference Models
 Assembly of the printer we are working with.
+
+
+<p align="center">
+  <img src="Metal_3D_Printing_Lab.png" alt="Figure Caption" width="500">
+</p>
+
+**Figure 1:** Aconity MIDI Metal 3d printer, showing the: (a) Aconity MIDI, metal LPBFAM printer, and; (b)
+sieve station for powder recycling.
 
 ## Cover
 * The cover or lid for the printer (no cylinder)
