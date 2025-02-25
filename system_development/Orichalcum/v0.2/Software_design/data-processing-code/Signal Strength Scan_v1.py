@@ -4,7 +4,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Folder path
-folder_path = r"C:\Users\mwhetham\Desktop\signal Strength"
+folder_path = r"C:\Users\mwhetham\Desktop\signal strength data\pulser_off (H) 2"
 
 # Target heatmap dimensions
 heatmap_dim = (50, 50)
@@ -42,9 +42,9 @@ heatmap_avg_displacement = np.array(average_displacements).reshape(heatmap_dim)
 
 # Plot heatmap of average displacements
 plt.figure(figsize=(10, 8))
-plt.imshow(heatmap_avg_displacement, cmap='viridis', interpolation='nearest')
+plt.imshow(heatmap_avg_displacement, cmap='viridis', interpolation='nearest', vmin=0, vmax=2)
 plt.colorbar(label='Average Displacement')
-plt.title('50x50 Heatmap of Signal Return Strength')
-plt.xlabel('File Index (X)')
-plt.ylabel('File Index (Y)')
+plt.title('50x50 Signal Strength Heatmap with Pulser Off')
+plt.xlabel('X')
+plt.ylabel('Y')
 plt.show()
