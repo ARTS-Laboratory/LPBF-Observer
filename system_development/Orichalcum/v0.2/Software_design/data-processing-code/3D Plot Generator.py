@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 
 # Folder path
-folder_path =r"C:\Users\mwhetham\Desktop\signal strength data\Experiment2\Measurement24"
+folder_path =r"G:\Measurement24"
 
 # Target heatmap dimensions
 heatmap_dim = (86,100)
