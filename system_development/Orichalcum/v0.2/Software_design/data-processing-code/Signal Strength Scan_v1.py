@@ -4,20 +4,18 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Folder path
-<<<<<<< Updated upstream
-folder_path = r"C:\Users\mwhetham\Desktop\signal strength data\Experiment2\Measurement25"
+
+folder_path = r"C:\Users\mwhetham\Desktop\signal strength data\Experiment5(NEW)\Square1"
 # Target heatmap dimensions
-heatmap_dim = (25,25)
-=======
-folder_path = r"F:\NIST AM DATA\signal strength data\pulser_off (H) 2"
-# Target heatmap dimensions
-heatmap_dim = (50,50)
->>>>>>> Stashed changes
-total_required = heatmap_dim[0] * heatmap_dim[1]
+heatmap_dim = (108,125)
+
+
+total_required = heatmap_dim[1] * heatmap_dim[0]
 
 average_displacements = []
 
 # Loop through each file in the directory
+i = 0
 for file in sorted(os.listdir(folder_path)):  # Sorting ensures consistent ordering
     file_path = os.path.join(folder_path, file)
     
@@ -29,7 +27,23 @@ for file in sorted(os.listdir(folder_path)):  # Sorting ensures consistent order
         
         # Compute average displacement
         avg_displacement = np.mean(displacement)
+        if  avg_displacement >= 1.8:
+            velocity = data.values[:, 2]
+            time= data.values[:,0]
+            plt.figure(figsize=(10, 5))
+            plt.plot(time, velocity, label="Waveform")
+            plt.xlabel("Time (μs)")
+            plt.ylabel("Amplitude")
+            plt.title("Wave")
+            plt.legend()
+            plt.grid()
+            plt.show()
+            print('this one')
+        else:
+            avg_displacement = 0 
         average_displacements.append(avg_displacement)
+        print (i)
+        i = i + 1
 
     except Exception as e:
         print(f"Error processing {file}: {e}")
