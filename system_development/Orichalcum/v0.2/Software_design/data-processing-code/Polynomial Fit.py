@@ -9,7 +9,7 @@ from scipy.ndimage import gaussian_filter
 # Folder path
 #folder_path = r"G:\Measurement24"
 #folder_path = r"F:\NIST AM DATA\signal strength data\pulser_off (H) 2"
-folder_path = r"C:\Users\mwhetham\Desktop\signal strength data\Experiment5(NEW)\Trial2"
+folder_path = r"C:\Users\mwhetham\Desktop\signal strength data\Experiment6"
 
 # Target heatmap dimensions
 #heatmap_dim = (86, 100)
