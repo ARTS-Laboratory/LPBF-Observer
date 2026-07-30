@@ -8,91 +8,112 @@ import numpy as np
 HOST = "localhost"
 
 COMMAND_PORT = 5000
-VIDEO_PORT = 5100
+STREAM_PORT = 5100
+
+
+def recvall(sock, size):
+    """Receive exactly size bytes."""
+
+    data = b""
+
+    while len(data) < size:
+
+        packet = sock.recv(size - len(data))
+
+        if not packet:
+            return None
+
+        data += packet
+
+    return data
 
 
 # ----------------------------------------------------
-# UDP Preview Thread
+# Image Stream Thread
 # ----------------------------------------------------
 
-def preview_thread():
+def stream_thread():
 
-    udp = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    udp.bind(("", VIDEO_PORT))
+    with socket.create_connection((HOST, STREAM_PORT)) as stream:
 
-    print(f"Listening for preview frames on UDP port {VIDEO_PORT}")
+        print(f"Connected to image stream ({HOST}:{STREAM_PORT})")
 
-    while True:
+        while True:
 
-        packet, addr = udp.recvfrom(65535)
+            #
+            # Read the 4-byte JPEG length.
+            #
+            header = recvall(stream, 4)
 
-        if len(packet) < 4:
-            continue
+            if header is None:
+                print("Image stream disconnected.")
+                break
 
-        frame_size = struct.unpack(">I", packet[:4])[0]
-        jpeg = packet[4:]
+            frame_len = struct.unpack(">I", header)[0]
 
-        if len(jpeg) != frame_size:
-            print("Incomplete packet received.")
-            continue
+            #
+            # Read the JPEG image.
+            #
+            payload = recvall(stream, frame_len)
 
-        image = cv2.imdecode(
-            np.frombuffer(jpeg, dtype=np.uint8),
-            cv2.IMREAD_COLOR,
-        )
+            if payload is None:
+                print("Failed to receive image.")
+                break
 
-        if image is None:
-            continue
+            image = cv2.imdecode(
+                np.frombuffer(payload, dtype=np.uint8),
+                cv2.IMREAD_COLOR,
+            )
 
-        cv2.imshow("Live Preview", image)
+            if image is None:
+                print("Could not decode frame.")
+                continue
 
-        if cv2.waitKey(1) & 0xFF == ord("q"):
-            break
+            cv2.imshow("Live Preview", image)
 
-    udp.close()
+            if cv2.waitKey(1) & 0xFF == ord("q"):
+                break
+
     cv2.destroyAllWindows()
 
 
 # ----------------------------------------------------
-# TCP Command Console
+# Command Connection
 # ----------------------------------------------------
 
-with socket.create_connection((HOST, COMMAND_PORT)) as tcp:
+with socket.create_connection((HOST, COMMAND_PORT)) as command:
 
-    print("Connected to TCP server.")
-    print()
-    print("Commands:")
-    print("  CONNECT")
-    print("  START")
-    print("  STOP")
-    print("  QUIT")
-    print()
+    print(f"Connected to command server ({HOST}:{COMMAND_PORT})")
 
-    #
-    # Start the preview thread.
-    #
     thread = threading.Thread(
-        target=preview_thread,
+        target=stream_thread,
         daemon=True,
     )
 
     thread.start()
 
-    #
-    # Interactive command loop.
-    #
+    print()
+    print("Commands")
+    print("--------")
+    print("START")
+    print("STOP")
+    print("QUIT")
+    print()
+
     while True:
 
-        command = input("> ").strip()
+        cmd = input("> ").strip()
 
-        if not command:
+        if not cmd:
             continue
 
-        tcp.sendall((command + "\n").encode("ascii"))
+        command.sendall((cmd + "\n").encode("ascii"))
 
-        reply = tcp.recv(1024).decode().strip()
+        reply = command.recv(1024).decode().strip()
 
         print(f"Server: {reply}")
 
-        if command.upper() == "QUIT":
+        if cmd.upper() == "QUIT":
             break
+
+cv2.destroyAllWindows()

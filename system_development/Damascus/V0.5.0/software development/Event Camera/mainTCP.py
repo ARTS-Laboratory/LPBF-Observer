@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import socket
 import threading
 import sys
 
@@ -18,7 +17,7 @@ from Functions.writer_video import VideoRecorder
 from Functions.recorder import Recorder
 
 from Functions.tcp_server import TCPServer
-from Functions.udp_server import UDPStreamer
+from Functions.streaming_server import StreamingServer
 
 
 # -------------------------------------------------------
@@ -28,7 +27,7 @@ from Functions.udp_server import UDPStreamer
 HOST = "localhost"
 
 COMMAND_PORT = 5000
-VIDEO_PORT = 5100
+STREAM_PORT = 5100
 
 
 # -------------------------------------------------------
@@ -71,9 +70,12 @@ def build_recorder():
 
     stats = RecordingStats()
 
-    udp_streamer = UDPStreamer(
+    #
+    # Image streaming server
+    #
+    streaming_server = StreamingServer(
         host=HOST,
-        port=VIDEO_PORT,
+        port=STREAM_PORT,
     )
 
     recorder = Recorder(
@@ -85,10 +87,19 @@ def build_recorder():
         metadata=metadata,
         display=None,
         stats=stats,
-        udp_streamer=udp_streamer,
+        streaming_server=streaming_server,
     )
 
-    return recorder
+    #
+    # Command server
+    #
+    tcp_server = TCPServer(
+        recorder=recorder,
+        host=HOST,
+        port=COMMAND_PORT,
+    )
+
+    return recorder, tcp_server, streaming_server
 
 
 # -------------------------------------------------------
@@ -99,7 +110,7 @@ def main():
 
     try:
 
-        recorder = build_recorder()
+        recorder, tcp_server, streaming_server = build_recorder()
 
     except Exception as exc:
 
@@ -110,18 +121,25 @@ def main():
 
         return 1
 
-    tcp_server = TCPServer(
-        recorder=recorder,
-        host=HOST,
-        port=COMMAND_PORT,
+    #
+    # Wait for image-stream client in the background.
+    #
+    stream_thread = threading.Thread(
+        target=streaming_server.wait_for_client,
+        daemon=True,
     )
 
-    socket_thread = threading.Thread(
+    stream_thread.start()
+
+    #
+    # Start command server.
+    #
+    command_thread = threading.Thread(
         target=tcp_server.run,
         daemon=True,
     )
 
-    socket_thread.start()
+    command_thread.start()
 
     print()
     print("----------------------------------------")
@@ -129,13 +147,34 @@ def main():
     print("----------------------------------------")
     print(f"Host          : {HOST}")
     print(f"Command Port  : {COMMAND_PORT}")
-    print(f"Preview Port  : {VIDEO_PORT}")
-    print("Waiting for LabVIEW...")
+    print(f"Stream Port   : {STREAM_PORT}")
+    print("Waiting for clients...")
     print()
 
-    socket_thread.join()
+    try:
 
-    recorder.camera.close()
+        command_thread.join()
+
+    except KeyboardInterrupt:
+
+        print("\nStopping...")
+
+    finally:
+
+        try:
+            recorder.stop()
+        except Exception:
+            pass
+
+        try:
+            streaming_server.close()
+        except Exception:
+            pass
+
+        try:
+            recorder.camera.close()
+        except Exception:
+            pass
 
     return 0
 
