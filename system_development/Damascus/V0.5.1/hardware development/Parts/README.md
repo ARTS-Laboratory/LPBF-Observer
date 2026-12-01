@@ -1,10 +1,33 @@
 # Parts
+This folder includes all the 3D printed, machined, and camera components
 
-## Base ring
+# Aluminum Cover Plate
+(includes dimension drawings & pptx)
+* original printing chamber cover
+* cover with additional camera window
+* cover handle
 
-- The original base ring did not provide enough clearance between the camera lenses and the glass with the current camera mounts.
-- Moving the cameras back would require more involved changes because the camera cables were already against the cap.
-- [SealedGlassRing_Lowered.ipt](SealedGlassRing_Lowered.ipt) lowers the glass seat to provide additional lens clearance.
-- [Adapter_LoweredRing.ipt](Adapter_LoweredRing.ipt) holds the O-ring above the glass, retaining the intended seal arrangement.
-- The lowered ring and adapter were printed in ABS-GF, and the cameras and glass fit without interference.
-- As agreed on October 30, 2026, we will keep both the original and lowered base rings for preliminary testing and revisit larger design changes later.
+# Cylinder Housing
+(PLA parts)
+* base cylinder with slots for cameras and lights
+* camera bay lid
+* telescoping center cylinder
+* camera mount adapters
+	For use with lights uninstalled:
+	* light cable exit plugs
+	* light slot covers
+
+# Event Camera
+* event camera+lens model for final cover assembly
+
+# Glass Ring
+(PLA parts)
+* bottom ring in cylinder assembly where anti-reflective glass sits
+* original "sealed glass ring" and "lowered..." version for lens clearance
+* comparision diagram.png
+
+# Optical Camera
+* optical camera+lens model for final cover assembly
+
+# Xi-410-Camera...
+* thermal camera model for final cover assembly
