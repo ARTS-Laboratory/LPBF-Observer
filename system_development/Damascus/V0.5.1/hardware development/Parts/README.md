@@ -1,5 +1,5 @@
 # Parts
-This folder includes all the 3D printed, machined, and camera components
+This folder includes all the 3D printed, machined, and camera components used for in-situ monitoring of LPBF process.
 
 # Aluminum Cover Plate
 (includes dimension drawings & pptx)
