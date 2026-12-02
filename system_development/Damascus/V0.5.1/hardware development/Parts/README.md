@@ -1,13 +1,13 @@
 # Parts
 This folder includes all the 3D printed, machined, and camera components used for in-situ monitoring of LPBF process.
  
-# Cover Plate
+## Cover Plate
 (includes dimension drawings & PPTX)
 * original printing chamber cover
 * cover with additional camera window
 * cover handle
  
-# Cylinder Housing
+## Cylinder Housing
 (PLA parts)
 * base cylinder with slots for cameras and lights
 * camera bay lid
@@ -15,17 +15,17 @@ This folder includes all the 3D printed, machined, and camera components used fo
 * camera mount adapters
 * For use with lights uninstalled: cable exit plugs & slot covers
  
-# Event Camera
+## Event Camera
 * event camera+lens model for final cover assembly
  
-# Glass Ring
+## Glass Ring
 (PLA parts)
 * bottom ring in cylinder assembly where anti-reflective glass sits
 * original "sealed glass ring" and "lowered..." version for lens clearance
 * comparision diagram.png
  
-# Optical Camera
+## Optical Camera
 * optical camera+lens model for final cover assembly
  
-# Xi-410-Camera...
+## Xi-410-Camera...
 * thermal camera model for final cover assembly
