@@ -1,4 +1,4 @@
-# Damascus
+# hardware development update for Damascus
 Sensing system designed with multiple sensing systems.
 
 ## V0.1.0
