@@ -13,9 +13,7 @@ This folder includes all the 3D printed, machined, and camera components used fo
 * camera bay lid
 * telescoping center cylinder
 * camera mount adapters
-#   For use with lights uninstalled:
-    * light cable exit plugs
-    * light slot covers
+* For use with lights uninstalled: cable exit plugs & slot covers
  
 # Event Camera
 * event camera+lens model for final cover assembly
