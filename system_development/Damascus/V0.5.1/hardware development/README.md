@@ -1,4 +1,4 @@
-# hardware development update V0.5.1 for Damascus
+# Hardware Development 
 
 * Inventor Project file
 * Final Assembly
