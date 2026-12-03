@@ -125,23 +125,14 @@
 
 
 ## Iteration 20
-* optical_grab2 -> binary files out.
+* Using optical_grab2.vi to write binary files:
 
-* Experimental notes (VI params -> result)
-- Pixel Format, Image Out Type (NI MAX)
-______________________________________________________________
-
-* U8 w/o Wait -> fluctuating (4-16) FPS, file size out: 19MB
-- Mono 8, GreyscaleU8
-
-* U8 w Wait -> fluctuating (0-10) FPS, file size out: 19MB
-- Mono 8, GreyscaleU8
-
-* U16 w/o Wait -> fluctuating (1-10) FPS, file size out: 38MB
-- Mono__, GreyscaleU16
-
-* U16 w Wait -> fluctuating (1-10) FPS, file size out: 38MB
-- Mono__, GreyscaleU16
+| VI Params | Wait | Note | File Size Out | Pixel Format, Image Out Type (NI MAX) |
+|---|---|---|---|---|
+| U8 | no | fluctuating (4-16) FPS | 19MB | Mono 8, GreyscaleU8 |
+| U8 | yes | fluctuating (0-10) FPS | 19MB | Mono 8, GreyscaleU8 |
+| U16 | no | fluctuating (1-10) FPS | 38MB | Mono__, GreyscaleU16 |
+| U16 | yes | fluctuating (1-10) FPS | 38MB | Mono__, GreyscaleU16 |
 
 * Also data processing code is here (time_step plot generator and Binary->PNG python files)
 
