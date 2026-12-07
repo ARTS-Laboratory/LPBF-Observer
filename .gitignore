@@ -61,3 +61,14 @@ desktop.ini
 *.swp
 *.swo
 /system_development/Damascus/V0.5.1/software development/event_optical/iteration_2/Recorder
+
+
+# ==========================================
+# Event camera data - HDF5
+# ==========================================
+
+*.h5
+*.hdf5
+
+
+
