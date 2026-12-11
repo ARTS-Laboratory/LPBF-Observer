@@ -34,7 +34,7 @@ This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 Intern
 }  
 
 <p align="center">
-<img src="media/QR.png" alt="drawing" width="200"/>
+<img src="media/QR-for-ARTS-Laboratory.png" alt="drawing" width="200"/>
 </p>
 <p align="center">
 QR code for repo.
