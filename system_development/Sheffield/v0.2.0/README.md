@@ -1,4 +1,4 @@
-# V0.2 - System Built as Sub-components
+# V0.2.0 - System Built as Sub-components
 Sensing system designed with a laser vibrometer
 
 ## Hardware design

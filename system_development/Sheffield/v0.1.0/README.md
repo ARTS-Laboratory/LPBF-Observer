@@ -1,4 +1,4 @@
-# V0.1 - Exploriotority 
+# V0.1.0 - Exploriotority 
 Sensing system designed with a laser vibrometer
 
 ## Hardware design
